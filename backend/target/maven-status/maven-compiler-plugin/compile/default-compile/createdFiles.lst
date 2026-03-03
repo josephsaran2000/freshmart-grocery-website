@@ -1,0 +1,16 @@
+com\grocery\repository\UserRepository.class
+com\grocery\service\OrderService.class
+com\grocery\controller\ProductController.class
+com\grocery\entity\Product.class
+com\grocery\entity\Order.class
+com\grocery\config\CorsConfig.class
+com\grocery\controller\OrderController.class
+com\grocery\service\UserService.class
+com\grocery\controller\AuthController.class
+com\grocery\EcommerceApplication.class
+com\grocery\entity\OrderItem.class
+com\grocery\config\CorsConfig$1.class
+com\grocery\repository\ProductRepository.class
+com\grocery\entity\User.class
+com\grocery\service\ProductService.class
+com\grocery\repository\OrderRepository.class

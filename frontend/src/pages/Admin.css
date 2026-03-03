@@ -1,0 +1,197 @@
+/* Admin.css */
+.admin-container {
+    display: flex;
+    min-height: calc(100vh - 150px);
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.admin-sidebar {
+    width: 250px;
+    background: #1e293b;
+    color: white;
+    padding: 30px 0;
+}
+
+.admin-sidebar h2 {
+    padding: 0 20px 20px;
+    font-size: 1.5rem;
+    border-bottom: 1px solid #334155;
+    margin-bottom: 20px;
+    color: #f8fafc;
+}
+
+.admin-sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+
+.admin-sidebar li {
+    padding: 15px 30px;
+    cursor: pointer;
+    border-left: 4px solid transparent;
+    transition: all 0.3s;
+    font-size: 1.1rem;
+}
+
+.admin-sidebar li:hover {
+    background: #334155;
+}
+
+.admin-sidebar li.active {
+    background: #334155;
+    border-left-color: #16a34a;
+    font-weight: bold;
+}
+
+.admin-content {
+    flex: 1;
+    padding: 30px;
+    background: #f8fafc;
+}
+
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.admin-header h2 {
+    color: #0f172a;
+    font-size: 2rem;
+}
+
+.add-new-btn {
+    background: #16a34a;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.add-new-btn:hover {
+    background: #15803d;
+}
+
+
+.admin-table-wrapper {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    overflow-x: auto;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.admin-table th,
+.admin-table td {
+    padding: 15px 20px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.admin-table th {
+    background: #f1f5f9;
+    color: #475569;
+    font-weight: 600;
+}
+
+.admin-table td {
+    color: #1e293b;
+}
+
+.admin-table img {
+    border-radius: 6px;
+    object-fit: cover;
+}
+
+.actions button {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    margin-right: 10px;
+}
+
+.edit-btn {
+    background: #3b82f6;
+    color: white;
+}
+
+.edit-btn:hover {
+    background: #2563eb;
+}
+
+.del-btn {
+    background: #ef4444;
+    color: white;
+}
+
+.del-btn:hover {
+    background: #dc2626;
+}
+
+.status-badge {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+.status-badge.processing {
+    background: #fef3c7;
+    color: #d97706;
+}
+
+.status-badge.shipped {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+.view-order-btn {
+    background: transparent;
+    border: 1px solid #cbd5e1;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.view-order-btn:hover {
+    background: #f1f5f9;
+}
+
+/* Access Denied */
+.admin-access-denied {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.admin-access-denied h2 {
+    color: #ef4444;
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.admin-access-denied p {
+    color: #64748b;
+    margin-bottom: 20px;
+}
+
+.admin-access-denied button {
+    background: #1e293b;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
