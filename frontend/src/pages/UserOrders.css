@@ -1,0 +1,154 @@
+/* UserOrders.css */
+.user-orders-container {
+    padding: 40px 20px;
+    max-width: 900px;
+    margin: 0 auto;
+    min-height: calc(100vh - 150px);
+}
+
+.user-orders-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.user-orders-header h2 {
+    font-size: 2.5rem;
+    color: #0f172a;
+    margin-bottom: 10px;
+}
+
+.user-orders-header p {
+    color: #64748b;
+    font-size: 1.1rem;
+}
+
+.user-orders-loading {
+    text-align: center;
+    padding: 100px 20px;
+    font-size: 1.2rem;
+    color: #1e293b;
+}
+
+.no-orders {
+    text-align: center;
+    background: white;
+    padding: 60px 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.no-orders p {
+    font-size: 1.2rem;
+    color: #475569;
+    margin-bottom: 20px;
+}
+
+.shop-now-btn {
+    background: #16a34a;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 6px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.shop-now-btn:hover {
+    background: #15803d;
+}
+
+.orders-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.order-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    padding: 20px;
+    border-left: 5px solid #16a34a;
+}
+
+.order-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+}
+
+.order-id {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #1e293b;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.order-date {
+    font-size: 0.9rem;
+    color: #64748b;
+}
+
+.order-total {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #0f172a;
+}
+
+.order-shipping-info {
+    background: #f8fafc;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    font-size: 0.95rem;
+    color: #334155;
+    line-height: 1.5;
+}
+
+.order-items-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.order-item-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px dashed #e2e8f0;
+}
+
+.item-name {
+    font-weight: 500;
+    color: #1e293b;
+}
+
+.item-qty-price {
+    color: #475569;
+}
+
+.order-card-footer {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.status-badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    display: inline-block;
+}
+
+.status-badge.shipped {
+    background: #dcfce7;
+    color: #16a34a;
+}

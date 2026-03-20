@@ -1,5 +1,7 @@
+com\grocery\repository\SubscriptionRepository.class
 com\grocery\repository\UserRepository.class
 com\grocery\service\OrderService.class
+com\grocery\entity\SubscriptionItem.class
 com\grocery\controller\ProductController.class
 com\grocery\entity\Product.class
 com\grocery\entity\Order.class
@@ -9,8 +11,11 @@ com\grocery\service\UserService.class
 com\grocery\controller\AuthController.class
 com\grocery\EcommerceApplication.class
 com\grocery\entity\OrderItem.class
+com\grocery\service\SubscriptionService.class
 com\grocery\config\CorsConfig$1.class
 com\grocery\repository\ProductRepository.class
+com\grocery\controller\SubscriptionController.class
 com\grocery\entity\User.class
 com\grocery\service\ProductService.class
 com\grocery\repository\OrderRepository.class
+com\grocery\entity\Subscription.class

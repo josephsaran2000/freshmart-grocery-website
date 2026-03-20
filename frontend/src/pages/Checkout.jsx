@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
+import axios from 'axios';
 import './Checkout.css';
 
 const Checkout = () => {
@@ -20,15 +21,32 @@ const Checkout = () => {
         setFormData({ ...formData, [e.target.name]: e.target.value });
     };
 
-    const handlePlaceOrder = (e) => {
+    const handlePlaceOrder = async (e) => {
         e.preventDefault();
         if (cartItems.length === 0) return;
 
-        // Simulate API call
-        setTimeout(() => {
+        const orderData = {
+            userId: user?.id,
+            customerName: formData.fullName,
+            customerAddress: formData.address,
+            paymentMethod: formData.paymentMethod,
+            totalAmount: getCartTotal() + 5,
+            items: cartItems.map(item => ({
+                productId: item.id,
+                productName: item.name,
+                quantity: item.quantity,
+                price: item.price
+            }))
+        };
+
+        try {
+            await axios.post('/api/orders', orderData);
             setIsSuccess(true);
             clearCart();
-        }, 1000);
+        } catch (error) {
+            console.error('Error placing order:', error);
+            alert('Failed to place order. Please try again.');
+        }
     };
 
     if (isSuccess) {

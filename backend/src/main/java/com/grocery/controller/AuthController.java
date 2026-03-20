@@ -34,7 +34,8 @@ public class AuthController {
             User savedUser = userService.registerUser(user);
             return ResponseEntity.ok(savedUser);
         } catch (Exception e) {
-            return ResponseEntity.badRequest().body(Map.of("message", "Registration failed"));
+            e.printStackTrace(); // Log the exact error to the console
+            return ResponseEntity.badRequest().body(Map.of("message", "Registration failed: " + e.getMessage()));
         }
     }
 }

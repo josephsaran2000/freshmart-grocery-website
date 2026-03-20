@@ -1,31 +1,47 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
+import { useAuth } from '../context/AuthContext';
+import axios from 'axios';
 import './Products.css';
 
-const dummyProducts = [
-    { id: 1, name: 'Fresh Carrots', price: 2.5, category: 'Vegetables', imageUrl: 'https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?w=300&q=80' },
-    { id: 2, name: 'Red Apples', price: 3.0, category: 'Fruits', imageUrl: 'https://images.unsplash.com/photo-1560806887-1e4cd0b6fac6?w=300&q=80' },
-    { id: 3, name: 'Chicken Breast', price: 8.5, category: 'Meat', imageUrl: 'https://images.unsplash.com/photo-1604503468506-a8da13d82791?w=300&q=80' },
-    { id: 4, name: 'Orange Juice', price: 4.0, category: 'Juice', imageUrl: 'https://images.unsplash.com/photo-1600271886742-f049cd451b02?w=300&q=80' },
-    { id: 5, name: 'Broccoli', price: 2.0, category: 'Vegetables', imageUrl: 'https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?w=300&q=80' },
-    { id: 6, name: 'Bananas', price: 1.5, category: 'Fruits', imageUrl: 'https://images.unsplash.com/photo-1603833665858-e61d17a86224?w=300&q=80' },
-    { id: 7, name: 'Beef Steak', price: 12.0, category: 'Meat', imageUrl: 'https://images.unsplash.com/photo-1600891964092-4316c288032e?w=300&q=80' },
-    { id: 8, name: 'Apple Juice', price: 3.5, category: 'Juice', imageUrl: 'https://images.unsplash.com/photo-1622597467836-f38240f95213?w=300&q=80' }
-];
-
 const Products = () => {
-    const [products, setProducts] = useState(dummyProducts);
+    const [allProducts, setAllProducts] = useState([]);
+    const [products, setProducts] = useState([]);
     const [filter, setFilter] = useState('All');
     const { addToCart } = useCart();
+    const { user } = useAuth();
+    const navigate = useNavigate();
 
     useEffect(() => {
-        // In a real app, fetch from backend here.
-        if (filter === 'All') {
-            setProducts(dummyProducts);
-        } else {
-            setProducts(dummyProducts.filter(p => p.category === filter));
+        const fetchProducts = async () => {
+            try {
+                const res = await axios.get('/api/products');
+                setAllProducts(res.data);
+                setProducts(res.data);
+            } catch (err) {
+                console.error("Error fetching products", err);
+            }
+        };
+        fetchProducts();
+    }, []);
+
+    const handleAddToCart = (product) => {
+        if (!user) {
+            alert('Please login to add products to your cart.');
+            navigate('/login');
+            return;
         }
-    }, [filter]);
+        addToCart(product);
+    };
+
+    useEffect(() => {
+        if (filter === 'All') {
+            setProducts(allProducts);
+        } else {
+            setProducts(allProducts.filter(p => p.category === filter));
+        }
+    }, [filter, allProducts]);
 
     return (
         <div className="products-container">
@@ -56,13 +72,23 @@ const Products = () => {
                             <div className="product-info">
                                 <h3>{product.name}</h3>
                                 <span className="category-tag">{product.category}</span>
+                                {product.isDailyNeed && <span className="daily-need-tag">Daily Essential</span>}
                                 <p className="price">${product.price.toFixed(2)}</p>
-                                <button
-                                    className="add-to-cart-btn"
-                                    onClick={() => addToCart(product)}
-                                >
-                                    Add to Cart
-                                </button>
+                                {product.isDailyNeed ? (
+                                    <button
+                                        className="add-to-cart-btn subscribe-btn"
+                                        onClick={() => navigate(`/subscriptions?productId=${product.id}`)}
+                                    >
+                                        Subscribe Now
+                                    </button>
+                                ) : (
+                                    <button
+                                        className="add-to-cart-btn"
+                                        onClick={() => handleAddToCart(product)}
+                                    >
+                                        Add to Cart
+                                    </button>
+                                )}
                             </div>
                         </div>
                     ))

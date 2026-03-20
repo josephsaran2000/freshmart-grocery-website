@@ -5,6 +5,8 @@ import Cart from './pages/Cart'
 import Checkout from './pages/Checkout'
 import Admin from './pages/Admin'
 import Products from './pages/Products'
+import UserOrders from './pages/UserOrders'
+import Subscriptions from './pages/Subscriptions'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import './App.css'
@@ -21,6 +23,8 @@ function App() {
           <Route path="/cart" element={<Cart />} />
           <Route path="/checkout" element={<Checkout />} />
           <Route path="/admin" element={<Admin />} />
+          <Route path="/orders" element={<UserOrders />} />
+          <Route path="/subscriptions" element={<Subscriptions />} />
         </Routes>
       </div>
       <Footer />

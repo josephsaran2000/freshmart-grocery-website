@@ -1,15 +1,9 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
+import { useAuth } from '../context/AuthContext';
+import axios from 'axios';
 import './Home.css';
-
-// Reuse similar dummy data or fetch API
-const featuredProducts = [
-    { id: 1, name: 'Fresh Carrots', price: 2.5, category: 'Vegetables', imageUrl: 'https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?w=300&q=80' },
-    { id: 2, name: 'Red Apples', price: 3.0, category: 'Fruits', imageUrl: 'https://images.unsplash.com/photo-1560806887-1e4cd0b6fac6?w=300&q=80' },
-    { id: 3, name: 'Chicken Breast', price: 8.5, category: 'Meat', imageUrl: 'https://images.unsplash.com/photo-1604503468506-a8da13d82791?w=300&q=80' },
-    { id: 4, name: 'Orange Juice', price: 4.0, category: 'Juice', imageUrl: 'https://images.unsplash.com/photo-1600271886742-f049cd451b02?w=300&q=80' },
-];
 
 const categories = [
     { id: 'veg', name: 'Vegetables', icon: '🥦', color: '#ecfdf5' },
@@ -21,6 +15,47 @@ const categories = [
 const Home = () => {
     const navigate = useNavigate();
     const { addToCart } = useCart();
+    const { user } = useAuth();
+    const [featuredProducts, setFeaturedProducts] = useState([]);
+    const [email, setEmail] = useState('');
+    const [subscribed, setSubscribed] = useState(false);
+
+    React.useEffect(() => {
+        const fetchProducts = async () => {
+            try {
+                const res = await axios.get('/api/products');
+                // Just take the first 4 products for the featured section
+                setFeaturedProducts(res.data.slice(0, 4));
+            } catch (err) {
+                console.error("Error fetching featured products", err);
+            }
+        };
+        fetchProducts();
+    }, []);
+
+    const handleAddToCart = (product) => {
+        if (!user) {
+            alert('Please login to add products to your cart.');
+            navigate('/login');
+            return;
+        }
+        addToCart(product);
+    };
+
+    const handleSubscribe = () => {
+        if (!email) {
+            alert('Please enter your email address.');
+            return;
+        }
+        if (!/\S+@\S+\.\S+/.test(email)) {
+            alert('Please enter a valid email address.');
+            return;
+        }
+        // Mock subscription success
+        setSubscribed(true);
+        setEmail('');
+        setTimeout(() => setSubscribed(false), 4000);
+    };
 
     return (
         <div className="home-container">
@@ -71,7 +106,7 @@ const Home = () => {
                             <div className="home-product-info">
                                 <h3>{product.name}</h3>
                                 <p className="price">${product.price.toFixed(2)}</p>
-                                <button className="quick-add-btn" onClick={() => addToCart(product)}>+</button>
+                                <button className="quick-add-btn" onClick={() => handleAddToCart(product)}>+</button>
                             </div>
                         </div>
                     ))}
@@ -84,9 +119,15 @@ const Home = () => {
                     <h2>Get 20% Off Your First Order</h2>
                     <p>Subscribe to our newsletter to receive news, updates, and exclusive offers.</p>
                     <div className="newsletter-form">
-                        <input type="email" placeholder="Enter your email address" />
-                        <button>Subscribe</button>
+                        <input
+                            type="email"
+                            placeholder="Enter your email address"
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                        />
+                        <button onClick={handleSubscribe}>Subscribe</button>
                     </div>
+                    {subscribed && <p style={{ color: '#4ade80', marginTop: '10px', fontWeight: 'bold' }}>Thank you for subscribing!</p>}
                 </div>
             </section>
         </div>

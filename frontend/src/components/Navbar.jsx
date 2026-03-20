@@ -32,6 +32,7 @@ const Navbar = () => {
                 {user ? (
                     <>
                         <li><span className="welcome-text">Hi, {user.name || user.email.split('@')[0]}</span></li>
+                        <li><Link to="/orders">My Orders</Link></li>
                         {user.role === 'ROLE_ADMIN' && <li><Link to="/admin">Admin</Link></li>}
                         <li><button onClick={handleLogout} className="logout-btn">Logout</button></li>
                     </>

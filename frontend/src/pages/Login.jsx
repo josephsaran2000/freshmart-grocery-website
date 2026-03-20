@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import axios from 'axios';
 import './Login.css';
 
 const Login = () => {
@@ -17,72 +16,58 @@ const Login = () => {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-        setError('');
-
         if (!formData.email || !formData.password) {
             setError('Please fill in all fields.');
             return;
         }
 
         try {
-
-            // LOGIN
             if (isLogin) {
-
-                const response = await axios.post(
-                    "http://localhost:8080/api/auth/login",
-                    {
-                        email: formData.email,
-                        password: formData.password
-                    }
-                );
-
-                const data = response.data;
-
-                // Save JWT token if backend sends it
-                if (data.token) {
-                    localStorage.setItem("token", data.token);
-                }
-
-                login({
-                    email: data.email || formData.email,
-                    name: data.name || formData.email.split('@')[0],
-                    role: data.role || "ROLE_USER"
+                // Login Flow
+                const response = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: formData.email, password: formData.password })
                 });
 
-                navigate('/');
+                const data = await response.json();
 
-            }
-            // REGISTER
-            else {
-
+                if (response.ok) {
+                    login(data);
+                    navigate('/');
+                } else {
+                    setError(data.message || 'Login failed. Please check your credentials.');
+                }
+            } else {
+                // Registration Flow
                 if (!formData.name) {
                     setError('Please enter your name.');
                     return;
                 }
 
-                await axios.post(
-                    "http://localhost:8080/api/auth/register",
-                    {
-                        name: formData.name,
-                        email: formData.email,
-                        password: formData.password
+                const response = await fetch('/api/auth/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name: formData.name, email: formData.email, password: formData.password, role: 'ROLE_USER' })
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    login(data);
+                    navigate('/');
+                } else {
+                    const errorText = await response.text();
+                    try {
+                        const errorData = JSON.parse(errorText);
+                        setError(errorData.message || 'Registration failed.');
+                    } catch {
+                        setError('Registration failed. Email might already be in use.');
                     }
-                );
-
-                alert("Registration successful! Please login.");
-                setIsLogin(true);
+                }
             }
-
-        } catch (error) {
-            console.error("FULL ERROR:", error);
-
-            setError(
-                error.response?.data ||
-                error.response?.data?.message ||
-                error.message ||
-                "Server error"
-            );
+        } catch (err) {
+            setError('Network error. Please try again later.');
+            console.error('Authentication Error:', err);
         }
     };
 
@@ -100,36 +85,18 @@ const Login = () => {
                     {!isLogin && (
                         <div className="input-group">
                             <label>Full Name</label>
-                            <input
-                                type="text"
-                                name="name"
-                                value={formData.name}
-                                onChange={handleChange}
-                                placeholder="John Doe"
-                            />
+                            <input type="text" name="name" value={formData.name} onChange={handleChange} placeholder="John Doe" />
                         </div>
                     )}
 
                     <div className="input-group">
                         <label>Email Address</label>
-                        <input
-                            type="email"
-                            name="email"
-                            value={formData.email}
-                            onChange={handleChange}
-                            placeholder="you@example.com"
-                        />
+                        <input type="email" name="email" value={formData.email} onChange={handleChange} placeholder="you@example.com" />
                     </div>
 
                     <div className="input-group">
                         <label>Password</label>
-                        <input
-                            type="password"
-                            name="password"
-                            value={formData.password}
-                            onChange={handleChange}
-                            placeholder="••••••••"
-                        />
+                        <input type="password" name="password" value={formData.password} onChange={handleChange} placeholder="••••••••" />
                     </div>
 
                     <button type="submit" className="auth-btn">
@@ -140,10 +107,7 @@ const Login = () => {
                 <div className="auth-switch">
                     <p>
                         {isLogin ? "Don't have an account?" : "Already have an account?"}
-                        <span
-                            onClick={() => setIsLogin(!isLogin)}
-                            className="switch-text"
-                        >
+                        <span onClick={() => setIsLogin(!isLogin)} className="switch-text">
                             {isLogin ? ' Sign Up' : ' Log In'}
                         </span>
                     </p>

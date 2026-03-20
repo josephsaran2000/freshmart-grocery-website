@@ -1,0 +1,137 @@
+.subscriptions-container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.subscriptions-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.subscriptions-header h2 {
+    font-size: 2.5rem;
+    color: #1e293b;
+    margin-bottom: 10px;
+}
+
+.subscriptions-header p {
+    color: #64748b;
+    font-size: 1.1rem;
+}
+
+.subscription-form-section {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.subscription-form .input-group {
+    margin-bottom: 20px;
+}
+
+.subscription-form label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #334155;
+    font-size: 0.95rem;
+}
+
+.subscription-form select,
+.subscription-form input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: all 0.3s;
+    background: #f8fafc;
+}
+
+.subscription-form select:focus,
+.subscription-form input:focus {
+    outline: none;
+    border-color: #2e86de;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(46, 134, 222, 0.1);
+}
+
+.row-group {
+    display: flex;
+    gap: 20px;
+}
+
+.half-width {
+    flex: 1;
+}
+
+.subscribe-confirm-btn {
+    width: 100%;
+    padding: 15px;
+    background: #2e86de;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+    margin-top: 10px;
+}
+
+.subscribe-confirm-btn:hover {
+    background: #0abde3;
+    transform: translateY(-2px);
+}
+
+.subscription-success {
+    text-align: center;
+    padding: 60px 20px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    max-width: 600px;
+    margin: 40px auto;
+}
+
+.subscription-success .success-icon {
+    font-size: 4rem;
+    margin-bottom: 20px;
+}
+
+.subscription-success h2 {
+    color: #10b981;
+    margin-bottom: 10px;
+}
+
+.subscription-success p {
+    color: #64748b;
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+}
+
+.subscription-success .back-home-btn {
+    background: #f97316;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 30px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.subscription-success .back-home-btn:hover {
+    background: #ea580c;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 600px) {
+    .row-group {
+        flex-direction: column;
+        gap: 0;
+    }
+}
